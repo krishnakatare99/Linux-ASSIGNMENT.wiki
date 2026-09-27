@@ -65,25 +65,25 @@ command -  select first_name, salary from employees where salary > 10000;
 <img width="750" height="499" alt="image" src="https://github.com/user-attachments/assets/976a49fc-6d5f-41cf-8080-dc13fe887a2c" />
 
 
-10. Display all employees whose salary is less than or equal to 5,000.
+**10. Display all employees whose salary is less than or equal to 5,000.**
 
 command - select first_name, salary from employees where salary<=5000;
 
 <img width="815" height="536" alt="image" src="https://github.com/user-attachments/assets/3c8c1373-4883-4420-8fee-efb5d08311a3" />
 
 
-11. Display employees whose salary is between 5,000 and 10,000.
+**11. Display employees whose salary is between 5,000 and 10,000.**
 
 command - 
 
-12. Display employees who belong to department 50.
+**12. Display employees who belong to department 50.**
 
 command -  select first_name,last_name,department_id from employees where department_id=50;
 
 <img width="964" height="635" alt="image" src="https://github.com/user-attachments/assets/fbcd2f79-e59e-4029-93e5-0e3b7b5b2936" />
 
 
-13. Display employees who belong to departments 20, 50, or 80.
+**13. Display employees who belong to departments 20, 50, or 80.**
 
 command - 
  select first_name,last_name,department_id from employees where department_id in(20,50,80);
@@ -92,17 +92,17 @@ command -
 <img width="768" height="843" alt="image" src="https://github.com/user-attachments/assets/c72fc85e-3b1e-4bf4-acf2-cf1b1ca2ba30" />
 
 
-14. Display employees whose salary is not between 5,000 and 10,000.
+**14. Display employees whose salary is not between 5,000 and 10,000.**
 
 
-15. Display employees whose first name starts with the letter A.
+**15. Display employees whose first name starts with the letter A.**
 
 command -  select first_name from employees where first_name like 'A%'
 
 <img width="808" height="375" alt="image" src="https://github.com/user-attachments/assets/27fe0d0c-7d85-432c-8d64-b5d45f4ff46f" />
 
 
-16. Display employees whose last name contains the letters an.
+**16. Display employees whose last name contains the letters an.**
 
 command - select last_name from employees where last_name like '%an%';
 
@@ -117,6 +117,50 @@ command -
 18. Display employees whose COMMISSION_PCT is not null.
 
 command - 
+
+
+# SECTION C - OPERATORS & CONCATENATION (||)
+
+**19. Display each employee's first name and last name as FIRST_NAME LAST_NAME using the Oracle**
+**concatenation operator ||.**
+
+command -  select first_name||' '||last_name "FIRST_NAME LAST_NAME" from employees;
+
+<img width="935" height="352" alt="image" src="https://github.com/user-attachments/assets/0ae76629-e71f-4222-955b-4d90a0b1b556" />
+
+**20. Display each employee's name in the following format: Employee: Steven King using |.**
+
+command -  select 'EMPLOYEE: '||first_name||' '||last_name from employees;
+
+<img width="751" height="343" alt="image" src="https://github.com/user-attachments/assets/1abba1c0-b1c1-4276-b70d-e280fbfed546" />
+
+
+**21. Display each employee's name and salary in the following format: Steven earns 24000 per month**
+**using ||.**
+
+command - select first_name||' earns '||salary||' per month' from employees;
+
+
+<img width="824" height="217" alt="image" src="https://github.com/user-attachments/assets/94e16a2a-3205-49bb-8c7f-4891f4740e94" />
+
+
+**22. Display the following information using ||: Steven King works as AD_PRES.**
+
+command -  select  first_name||' '||last_name ||'works as AD_PRES' from employees;
+
+<img width="884" height="340" alt="image" src="https://github.com/user-attachments/assets/f956cc18-16fd-471c-9ac6-fa5d19eb91c1" />
+
+
+**23. Display each employee's name and department ID in the following format: Steven King - Department**
+**90**
+
+command - select first_name||' '||last_name||' department '||department_id from employees;
+
+<img width="1017" height="340" alt="image" src="https://github.com/user-attachments/assets/a33dd14c-931e-4d82-89a8-789d41681c82" />
+
+
+# SECTION D - SINGLE-ROW FUNCTIONS
+
 
 
 
