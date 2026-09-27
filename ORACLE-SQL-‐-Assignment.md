@@ -76,6 +76,53 @@ command - select first_name, salary from employees where salary<=5000;
 
 command - 
 
+12. Display employees who belong to department 50.
+
+command -  select first_name,last_name,department_id from employees where department_id=50;
+
+<img width="964" height="635" alt="image" src="https://github.com/user-attachments/assets/fbcd2f79-e59e-4029-93e5-0e3b7b5b2936" />
+
+
+13. Display employees who belong to departments 20, 50, or 80.
+
+command - 
+ select first_name,last_name,department_id from employees where department_id in(20,50,80);
+
+<img width="1066" height="56" alt="image" src="https://github.com/user-attachments/assets/1038b91b-9d7d-4127-bfa2-513ae8f900ab" />
+<img width="768" height="843" alt="image" src="https://github.com/user-attachments/assets/c72fc85e-3b1e-4bf4-acf2-cf1b1ca2ba30" />
+
+
+14. Display employees whose salary is not between 5,000 and 10,000.
+
+
+15. Display employees whose first name starts with the letter A.
+
+command -  select first_name from employees where first_name like 'A%'
+
+<img width="808" height="375" alt="image" src="https://github.com/user-attachments/assets/27fe0d0c-7d85-432c-8d64-b5d45f4ff46f" />
+
+
+16. Display employees whose last name contains the letters an.
+
+command - select last_name from employees where last_name like '%an%';
+
+<img width="654" height="383" alt="image" src="https://github.com/user-attachments/assets/5e0dc969-8f22-40a8-8b38-817fc053e113" />
+
+
+17. Display employees who do not belong to department 50.
+
+command - 
+
+
+18. Display employees whose COMMISSION_PCT is not null.
+
+command - 
+
+
+
+
+
+
 
 
 
