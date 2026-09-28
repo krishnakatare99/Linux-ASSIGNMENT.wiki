@@ -74,7 +74,11 @@ command - select first_name, salary from employees where salary<=5000;
 
 **11. Display employees whose salary is between 5,000 and 10,000.**
 
-command - 
+command - SELECT employee_id, first_name, last_name, salary FROM employees
+WHERE salary BETWEEN 5000 AND 10000;
+
+<img width="829" height="756" alt="image" src="https://github.com/user-attachments/assets/37cbfafb-ec75-4652-bebb-883fc727fbe9" />
+
 
 **12. Display employees who belong to department 50.**
 
@@ -94,6 +98,12 @@ command -
 
 **14. Display employees whose salary is not between 5,000 and 10,000.**
 
+command - SELECT employee_id, first_name, last_name, salary FROM employees
+WHERE salary NOT BETWEEN 5000 AND 10000;
+
+<img width="895" height="464" alt="image" src="https://github.com/user-attachments/assets/ceb06e40-af61-49cc-b8dc-af557f5f1f85" />
+
+
 
 **15. Display employees whose first name starts with the letter A.**
 
@@ -109,14 +119,21 @@ command - select last_name from employees where last_name like '%an%';
 <img width="654" height="383" alt="image" src="https://github.com/user-attachments/assets/5e0dc969-8f22-40a8-8b38-817fc053e113" />
 
 
-17. Display employees who do not belong to department 50.
+**17. Display employees who do not belong to department 50.**
 
-command - 
+command - SELECT employee_id, first_name, last_name, department_id FROM employees
+WHERE department_id <> 50;
+
+<img width="843" height="654" alt="image" src="https://github.com/user-attachments/assets/7c796c47-6725-4d4f-8474-d1896335f043" />
 
 
-18. Display employees whose COMMISSION_PCT is not null.
+**18. Display employees whose COMMISSION_PCT is not null.**
 
-command - 
+command - SELECT employee_id,first_name,last_name,commission_pct FROM employees
+WHERE commission_pct IS NOT NULL;
+
+<img width="858" height="645" alt="image" src="https://github.com/user-attachments/assets/b47bebd4-4577-4740-a530-095c03370212" />
+
 
 
 # SECTION C - OPERATORS & CONCATENATION (||)
@@ -221,14 +238,14 @@ FROM employees;
 
 # SECTION E - DATE FUNCTIONS
 
-31. Display the employee's first name and HIRE_DATE.
+**31. Display the employee's first name and HIRE_DATE.**
 
 command - select first_name, hire_date from employees;
 
 <img width="559" height="341" alt="image" src="https://github.com/user-attachments/assets/80dd6137-9758-4339-b0ac-767477d8615f" />
 
 
-32. Display the employee's first name and hire date in the format DD-MON-YYYY.
+**32. Display the employee's first name and hire date in the format DD-MON-YYYY.**
 
 command -  SELECT first_name, TO_CHAR(hire_date, 'DD-MON-YYYY') AS hire_date
 FROM employees;
@@ -239,8 +256,8 @@ FROM employees;
 
 
 
-33. Display the employee's first name and the number of months they have worked in the company using
-MONTHS_BETWEEN().
+**33. Display the employee's first name and the number of months they have worked in the company using**
+**MONTHS_BETWEEN().**
 
 command - SELECT first_name, MONTHS_BETWEEN(SYSDATE, hire_date) AS months_worked FROM employees;
 
@@ -249,7 +266,7 @@ command - SELECT first_name, MONTHS_BETWEEN(SYSDATE, hire_date) AS months_worked
 
 
 
-34. Display the employee's first name and calculate the date exactly 6 months after their HIRE_DATE.
+**34. Display the employee's first name and calculate the date exactly 6 months after their HIRE_DATE**.
 
 command - SELECT first_name, ADD_MONTHS(hire_date, 6) AS date_after_6_months FROM employees;
 
@@ -257,14 +274,14 @@ command - SELECT first_name, ADD_MONTHS(hire_date, 6) AS date_after_6_months FRO
 <img width="617" height="390" alt="image" src="https://github.com/user-attachments/assets/64e564b0-440e-482d-8d62-855a0984a34e" />
 
 
-35. Display the employee's first name and calculate the date 30 days after their HIRE_DATE.
+**35. Display the employee's first name and calculate the date 30 days after their HIRE_DATE.**
 
 command - SELECT first_name, hire_date + 30 AS date_after_30_days FROM employees;
 
 <img width="488" height="376" alt="image" src="https://github.com/user-attachments/assets/fe1319f6-d49d-454c-88fa-b32f17c92677" />
 
 
-36. Display employees who were hired after 01-JAN-2005.
+**36. Display employees who were hired after 01-JAN-2005.**
 
 command - SELECT first_name, hire_date FROM employees WHERE hire_date > TO_DATE('01-JAN-2005', 'DD-MON-YYYY');
 
@@ -272,7 +289,7 @@ command - SELECT first_name, hire_date FROM employees WHERE hire_date > TO_DATE(
 <img width="581" height="395" alt="image" src="https://github.com/user-attachments/assets/2e83bc35-c6f0-46d7-a282-e2f820453122" />
 
 
-37. Display employees who were hired during the year 2006.
+**37. Display employees who were hired during the year 2006.**
 
 command - SELECT first_name, hire_date FROM employees
 WHERE hire_date BETWEEN TO_DATE('01-JAN-2006', 'DD-MON-YYYY') AND TO_DATE('31-DEC-2006', 'DD-MON-YYYY');
@@ -283,35 +300,35 @@ WHERE hire_date BETWEEN TO_DATE('01-JAN-2006', 'DD-MON-YYYY') AND TO_DATE('31-DE
 
 # SECTION F - MULTI-ROW / AGGREGATE FUNCTIONS
 
-38. Find the total number of employees in the EMPLOYEES table.
+**38. Find the total number of employees in the EMPLOYEES table.**
 
 command - select count(*) from employees;
 
 <img width="444" height="133" alt="image" src="https://github.com/user-attachments/assets/907ac647-ed81-479c-8e11-195d35271b28" />
 
 
-39. Find the total salary paid to all employees.
+**39. Find the total salary paid to all employees.**
 
  command -  select sum(salary) from employees;
 
 <img width="470" height="132" alt="image" src="https://github.com/user-attachments/assets/3c94ca60-fa23-4a9b-91e1-46df8a8443ce" />
 
 
-40. Find the average salary of all employees.
+**40. Find the average salary of all employees.**
 
 command -  select avg(salary) from employees;
 
 <img width="496" height="128" alt="image" src="https://github.com/user-attachments/assets/2934d0e0-015a-4153-b4cb-576de9b72866" />
 
 
-41. Find the highest and lowest salary in the company.
+**41. Find the highest and lowest salary in the company.**
 
 command - select max(salary), min(salary) from employees;
 
 <img width="622" height="128" alt="image" src="https://github.com/user-attachments/assets/b8c288fb-0776-4637-b87a-231c5d866702" />
 
 
-42. Find the total number of employees who receive a commission.
+**42. Find the total number of employees who receive a commission.**
 
 command -  SELECT COUNT(commission_pct) from employees;
 
@@ -322,7 +339,7 @@ command -  SELECT COUNT(commission_pct) from employees;
 # SECTION G - GROUP BY
 
 
-43. Display the number of employees in each department.
+**43. Display the number of employees in each department.**
 
 count -  select department_id, COUNT(*) from employees group by department_id;
 
@@ -330,14 +347,14 @@ count -  select department_id, COUNT(*) from employees group by department_id;
 
 
 
-44. Display the total salary paid for each department.
+**44. Display the total salary paid for each department.**
 
 command - select department_id, sum(salary) from employees group by department_id;
 
 <img width="890" height="467" alt="image" src="https://github.com/user-attachments/assets/20396532-48ef-45ed-b9c7-693455ebe4f3" />
 
 
-45. Display the average salary for each department.
+**45. Display the average salary for each department.**
 
 command -  select department_id, avg(salary) from employees group by department_id;
 
@@ -345,12 +362,87 @@ command -  select department_id, avg(salary) from employees group by department_
 
 
 
-46. Display the highest salary for each job ID.
+**46. Display the highest salary for each job ID.**
 
 command -  SELECT job_id, MAX(salary) AS highest_salarynFROM employees
 GROUP BY job_id
 
 <img width="465" height="713" alt="image" src="https://github.com/user-attachments/assets/08af6e40-acee-490d-b381-76e8a7ca5037" />
+
+
+# SECTION H - JOINS
+
+**47. Display the following information for every employee: Employee ID, First Name, Last Name,**
+**Department Name. Join EMPLOYEES and DEPARTMENTS.**
+
+command -SELECT
+    e.employee_id,
+    e.first_name,
+    e.last_name,
+    d.department_name
+FROM employees e JOIN departments d ON e.department_id = d.department_id;
+
+<img width="469" height="184" alt="image" src="https://github.com/user-attachments/assets/7895f70d-8d73-438b-b395-6e9ca7211bdc" />
+<img width="880" height="582" alt="image" src="https://github.com/user-attachments/assets/3e6e5b6e-09f1-4fe9-a71b-46246ab9bac2" />
+
+
+
+
+**48. Display the following information: Employee Name, Job ID, Job Title, Salary. Join EMPLOYEES and**
+**JOBS.**
+
+command - SELECT
+    e.first_name || ' ' || e.last_name AS employee_name,
+    e.job_id,
+    j.job_title,
+    e.salary
+FROM employees e JOIN jobs j
+    ON e.job_id = j.job_id;
+
+<img width="665" height="192" alt="image" src="https://github.com/user-attachments/assets/59cdd8f7-e287-4011-a12e-b8dac4850745" />
+<img width="882" height="603" alt="image" src="https://github.com/user-attachments/assets/e4b2037b-0401-4d84-b765-157101013c63" />
+
+
+
+**49. Display the following information: Employee ID, Employee Name, Department Name, Job Title,**
+**Salary. Use EMPLOYEES, DEPARTMENTS, and JOBS.**
+
+command - SELECT
+    e.employee_id,
+    e.first_name || ' ' || e.last_name AS employee_name,
+    d.department_name,
+    j.job_title,
+    e.salary
+FROM employees e
+JOIN departments d
+    ON e.department_id = d.department_id
+JOIN jobs j
+    ON e.job_id = j.job_id;
+
+
+<img width="836" height="249" alt="image" src="https://github.com/user-attachments/assets/ff0f8551-ee69-46d9-aa07-2974d35d54e9" />
+<img width="597" height="566" alt="image" src="https://github.com/user-attachments/assets/b087a7ae-b18a-4411-9e7d-4b67bf026416" />
+
+
+
+
+**50. Display every department along with the number of employees working in each department.**
+**Departments with zero employees must also be displayed.**
+
+command - SELECT
+    d.department_name,
+    COUNT(e.employee_id) AS employee_count
+FROM departments d
+LEFT JOIN employees e
+    ON d.department_id = e.department_id
+GROUP BY d.department_id, d.department_name
+ORDER BY d.department_id;
+
+
+<img width="708" height="476" alt="image" src="https://github.com/user-attachments/assets/bb0f57dc-1dee-4bab-a84e-479bb3b058e0" />
+
+
+
 
 
 
