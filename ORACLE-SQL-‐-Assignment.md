@@ -281,5 +281,76 @@ WHERE hire_date BETWEEN TO_DATE('01-JAN-2006', 'DD-MON-YYYY') AND TO_DATE('31-DE
 <img width="682" height="408" alt="image" src="https://github.com/user-attachments/assets/e8a2390b-0583-4818-9fa7-30df4155ec1a" />
 
 
+# SECTION F - MULTI-ROW / AGGREGATE FUNCTIONS
+
+38. Find the total number of employees in the EMPLOYEES table.
+
+command - select count(*) from employees;
+
+<img width="444" height="133" alt="image" src="https://github.com/user-attachments/assets/907ac647-ed81-479c-8e11-195d35271b28" />
+
+
+39. Find the total salary paid to all employees.
+
+ command -  select sum(salary) from employees;
+
+<img width="470" height="132" alt="image" src="https://github.com/user-attachments/assets/3c94ca60-fa23-4a9b-91e1-46df8a8443ce" />
+
+
+40. Find the average salary of all employees.
+
+command -  select avg(salary) from employees;
+
+<img width="496" height="128" alt="image" src="https://github.com/user-attachments/assets/2934d0e0-015a-4153-b4cb-576de9b72866" />
+
+
+41. Find the highest and lowest salary in the company.
+
+command - select max(salary), min(salary) from employees;
+
+<img width="622" height="128" alt="image" src="https://github.com/user-attachments/assets/b8c288fb-0776-4637-b87a-231c5d866702" />
+
+
+42. Find the total number of employees who receive a commission.
+
+command -  SELECT COUNT(commission_pct) from employees;
+
+<img width="574" height="140" alt="image" src="https://github.com/user-attachments/assets/f04f3d62-7843-4a31-a180-07c85eb513fd" />
+
+
+
+# SECTION G - GROUP BY
+
+
+43. Display the number of employees in each department.
+
+count -  select department_id, COUNT(*) from employees group by department_id;
+
+<img width="836" height="428" alt="image" src="https://github.com/user-attachments/assets/330ff50a-a59a-4916-93b2-9665329f4864" />
+
+
+
+44. Display the total salary paid for each department.
+
+command - select department_id, sum(salary) from employees group by department_id;
+
+<img width="890" height="467" alt="image" src="https://github.com/user-attachments/assets/20396532-48ef-45ed-b9c7-693455ebe4f3" />
+
+
+45. Display the average salary for each department.
+
+command -  select department_id, avg(salary) from employees group by department_id;
+
+<img width="920" height="421" alt="image" src="https://github.com/user-attachments/assets/acc405d5-a42b-4a42-89ff-bc69e1165328" />
+
+
+
+46. Display the highest salary for each job ID.
+
+command -  SELECT job_id, MAX(salary) AS highest_salarynFROM employees
+GROUP BY job_id
+
+<img width="465" height="713" alt="image" src="https://github.com/user-attachments/assets/08af6e40-acee-490d-b381-76e8a7ca5037" />
+
 
 
