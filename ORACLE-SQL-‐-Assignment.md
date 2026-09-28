@@ -161,14 +161,124 @@ command - select first_name||' '||last_name||' department '||department_id from 
 
 # SECTION D - SINGLE-ROW FUNCTIONS
 
+**24. Display all employee first names in uppercase.**
+
+command-  select UPPER(First_Name) from employees;
+
+<img width="527" height="345" alt="image" src="https://github.com/user-attachments/assets/accb60dc-83e6-451d-96c1-e577634c204f" />
+
+
+**25. Display all employee last names in lowercase.**
+
+command-  select LOWER(Last_Name) from employees;
+
+<img width="508" height="337" alt="image" src="https://github.com/user-attachments/assets/97e09b8e-0e03-41b9-abf1-10a9f304fc35" />
+
+
+**26. Display each employee's first name and the number of characters in the first name.**
+
+command -  SELECT first_name, LENGTH(first_name) AS name_length
+FROM employees;
+
+<img width="652" height="351" alt="image" src="https://github.com/user-attachments/assets/15cac864-7ecb-4971-8791-1a2ca34f16b8" />
+
+
+**27. Display each employee's first name and the first three characters of the name.**
+
+command - 
+SELECT first_name, SUBSTR(first_name, 1, 3) AS first_three_chars
+FROM employees;
+
+
+<img width="824" height="355" alt="image" src="https://github.com/user-attachments/assets/143cf70a-4387-485a-87d3-7a9707ad2909" />
+
+
+
+**28. Display each employee's salary rounded to the nearest thousand.**
+
+command -  SELECT first_name, ROUND(salary, -3) AS rounded_salary
+FROM employees;
+
+<img width="711" height="355" alt="image" src="https://github.com/user-attachments/assets/12b87108-a568-4376-a588-d3ec23b89d13" />
+
+
+
+**29. Display each employee's salary and the remainder when the salary is divided by 1,000.**
+
+command - SELECT first_name, salary, MOD(salary, 1000) AS remainder
+FROM employees;
+
+<img width="715" height="374" alt="image" src="https://github.com/user-attachments/assets/143a3191-c8c3-456b-a128-af66c00d9a8a" />
+
+
+**30. Display each employee's first name after replacing every occurrence of the letter a with @.**
+
+command - SELECT first_name, REPLACE(first_name, 'a', '@') AS modified_name
+FROM employees;
+
+<img width="794" height="385" alt="image" src="https://github.com/user-attachments/assets/862c3d6c-e133-4060-a8db-0334d6132ebc" />
+
+
+# SECTION E - DATE FUNCTIONS
+
+31. Display the employee's first name and HIRE_DATE.
+
+command - select first_name, hire_date from employees;
+
+<img width="559" height="341" alt="image" src="https://github.com/user-attachments/assets/80dd6137-9758-4339-b0ac-767477d8615f" />
+
+
+32. Display the employee's first name and hire date in the format DD-MON-YYYY.
+
+command -  SELECT first_name, TO_CHAR(hire_date, 'DD-MON-YYYY') AS hire_date
+FROM employees;
+
+
+<img width="800" height="360" alt="image" src="https://github.com/user-attachments/assets/dac3c059-f4be-4096-8c67-532f2fd18616" />
 
 
 
 
+33. Display the employee's first name and the number of months they have worked in the company using
+MONTHS_BETWEEN().
+
+command - SELECT first_name, MONTHS_BETWEEN(SYSDATE, hire_date) AS months_worked FROM employees;
+
+
+<img width="847" height="341" alt="image" src="https://github.com/user-attachments/assets/8da2cff0-536f-46b9-bbaa-3b9b901c01a4" />
 
 
 
+34. Display the employee's first name and calculate the date exactly 6 months after their HIRE_DATE.
 
+command - SELECT first_name, ADD_MONTHS(hire_date, 6) AS date_after_6_months FROM employees;
+
+
+<img width="617" height="390" alt="image" src="https://github.com/user-attachments/assets/64e564b0-440e-482d-8d62-855a0984a34e" />
+
+
+35. Display the employee's first name and calculate the date 30 days after their HIRE_DATE.
+
+command - SELECT first_name, hire_date + 30 AS date_after_30_days FROM employees;
+
+<img width="488" height="376" alt="image" src="https://github.com/user-attachments/assets/fe1319f6-d49d-454c-88fa-b32f17c92677" />
+
+
+36. Display employees who were hired after 01-JAN-2005.
+
+command - SELECT first_name, hire_date FROM employees WHERE hire_date > TO_DATE('01-JAN-2005', 'DD-MON-YYYY');
+
+
+<img width="581" height="395" alt="image" src="https://github.com/user-attachments/assets/2e83bc35-c6f0-46d7-a282-e2f820453122" />
+
+
+37. Display employees who were hired during the year 2006.
+
+command - SELECT first_name, hire_date FROM employees
+WHERE hire_date BETWEEN TO_DATE('01-JAN-2006', 'DD-MON-YYYY') AND TO_DATE('31-DEC-2006', 'DD-MON-YYYY');
+
+
+<img width="682" height="408" alt="image" src="https://github.com/user-attachments/assets/e8a2390b-0583-4818-9fa7-30df4155ec1a" />
 
 
 
